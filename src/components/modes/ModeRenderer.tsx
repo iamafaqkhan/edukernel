@@ -10,6 +10,13 @@ export function ModeRenderer() {
   const activeMode = useLearningStore((state) => state.activeMode);
   const lesson = useLearningStore((state) => state.currentLesson);
 
+  // Debug logging - track what ModeRenderer sees from the store
+  console.log("[ModeRenderer] Store state:", {
+    activeMode,
+    hasLesson: !!lesson,
+    lessonTitle: lesson?.lessonTitle ?? "N/A"
+  });
+
   if (activeMode === "AutismMap") {
     return (
       <div className="h-full w-full overflow-auto p-6 transition-opacity duration-200 ease-out">

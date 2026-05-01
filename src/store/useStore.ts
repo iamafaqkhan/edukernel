@@ -55,9 +55,12 @@ interface UserState {
 interface LearningStore extends DiscoveryState, DiscoveryActions, ThemeState, UserState {
   activeMode: LearningMode;
   currentLesson: LessonMasterJson | null;
+  isLoading: boolean;
   setActiveMode: (mode: LearningMode) => void;
   setCurrentLesson: (lesson: LessonMasterJson | null) => void;
   clearCurrentLesson: () => void;
+  resetStore: () => void;
+  setIsLoading: (loading: boolean) => void;
   calculateMastery: () => MasteryStats;
 }
 
@@ -83,13 +86,44 @@ export const useLearningStore = create<LearningStore>()(
     (set, get) => ({
       activeMode: "AdhdQuest",
       currentLesson: null,
+      isLoading: false,
       theme: "vivid",
       userId: null,
       ...initialDiscoveryState,
 
-      setActiveMode: (mode) => set({ activeMode: mode }),
-      setCurrentLesson: (lesson) => set({ currentLesson: lesson, ...initialDiscoveryState }),
-      clearCurrentLesson: () => set({ currentLesson: null, ...initialDiscoveryState }),
+      setActiveMode: (mode) => {
+        console.log("[Store] setActiveMode:", mode);
+        set({ activeMode: mode });
+      },
+      setCurrentLesson: (lesson) => {
+        console.log("[Store] setCurrentLesson called with:", lesson ? {
+          title: lesson.lessonTitle,
+          conceptCount: lesson.keyConcepts?.length,
+          hasNarrative: !!lesson.narrativeArc,
+          hasEnvironment: !!lesson.environment
+        } : "null");
+        // COMPLETE OVERWRITE: Replace entire state with new lesson + reset discovery
+        set({ 
+          currentLesson: lesson, 
+          ...initialDiscoveryState 
+        });
+        console.log("[Store] Lesson state updated successfully");
+      },
+      clearCurrentLesson: () => {
+        console.log("[Store] clearCurrentLesson called");
+        set({ currentLesson: null, ...initialDiscoveryState });
+      },
+      resetStore: () => {
+        console.log("[Store] FULL RESET - Clearing all lesson and discovery data");
+        set({ 
+          currentLesson: null, 
+          ...initialDiscoveryState,
+          activeMode: "AdhdQuest",
+          theme: "vivid",
+          userId: null 
+        });
+      },
+      setIsLoading: (loading) => set({ isLoading: loading }),
 
       markConceptDiscovered: (id) =>
         set((state) => ({

@@ -274,6 +274,14 @@ function WorldBoundaries({ bounds }: { bounds?: { min: SpatialCoordinate; max: S
 }
 
 export function AdhdQuest({ lesson }: AdhdQuestProps) {
+  // Debug logging - log the lesson data this component receives
+  console.log("[AdhdQuest] Rendering with lesson:", lesson ? {
+    title: lesson.lessonTitle,
+    conceptCount: lesson.keyConcepts?.length,
+    theme: lesson.environment?.theme,
+    spawnPoint: lesson.environment?.spawnPoint
+  } : "NULL - showing empty state");
+
   const {
     discoveredConceptIds,
     unlockedConceptIds,
@@ -357,15 +365,18 @@ export function AdhdQuest({ lesson }: AdhdQuestProps) {
   }, [focusedConcept]);
 
   if (!lesson) {
+    console.log("[AdhdQuest] No lesson data - rendering empty state");
     return (
       <div className="flex h-full items-center justify-center">
         <div className="text-center">
           <p className="text-lg font-medium text-slate-300">No active lesson</p>
-          <p className="mt-2 text-sm text-slate-500">Upload a lesson to enter the 3D learning space</p>
+          <p className="mt-2 text-sm text-slate-500">Paste content above to generate your 3D learning space</p>
         </div>
       </div>
     );
   }
+
+  console.log("[AdhdQuest] Rendering 3D scene with", concepts.length, "concepts");
 
   return (
     <div className="relative h-full w-full overflow-hidden">

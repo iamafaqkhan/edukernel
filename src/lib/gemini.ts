@@ -79,7 +79,7 @@ export async function sendMessageToTutor(
 
   try {
     const response = await genai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-2.5-flash",
       contents,
     });
 
@@ -109,7 +109,7 @@ export async function generateAnalogy(
 
   try {
     const response = await genai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-2.5-flash",
       contents: [{ role: "user", parts: [{ text: prompts[analogyType] }] }],
     });
 
@@ -142,7 +142,7 @@ Format as 3 concise bullet points suitable for a progress dashboard.`;
 
   try {
     const response = await genai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-2.5-flash",
       contents: [{ role: "user", parts: [{ text: prompt }] }],
     });
 

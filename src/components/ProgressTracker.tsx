@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 
 import { useLearningStore, type MasteryStats } from "@/store/useStore";
@@ -70,8 +71,35 @@ function MasteryBadge({ level }: { level: MasteryStats["masteryLevel"] }) {
 }
 
 export function ProgressTracker() {
-  const mastery = useLearningStore((state) => state.calculateMastery());
   const currentLesson = useLearningStore((state) => state.currentLesson);
+  const discoveredConceptIds = useLearningStore((state) => state.discoveredConceptIds);
+  const unlockedConceptIds = useLearningStore((state) => state.unlockedConceptIds);
+
+  // Memoize mastery calculation to prevent infinite re-renders
+  const mastery: MasteryStats = useMemo(() => {
+    const totalCount = currentLesson?.keyConcepts.length ?? 0;
+    const discoveredCount = discoveredConceptIds.length;
+    const unlockedCount = unlockedConceptIds.length;
+
+    const percentDiscovered = totalCount > 0 ? Math.round((discoveredCount / totalCount) * 100) : 0;
+    const percentUnlocked = totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0;
+
+    const getMasteryLevel = (percent: number): MasteryStats["masteryLevel"] => {
+      if (percent >= 90) return "master";
+      if (percent >= 70) return "scholar";
+      if (percent >= 40) return "explorer";
+      return "novice";
+    };
+
+    return {
+      discoveredCount,
+      unlockedCount,
+      totalCount,
+      percentDiscovered,
+      percentUnlocked,
+      masteryLevel: getMasteryLevel(percentUnlocked),
+    };
+  }, [currentLesson?.keyConcepts.length, discoveredConceptIds.length, unlockedConceptIds.length]);
 
   if (!currentLesson) {
     return (

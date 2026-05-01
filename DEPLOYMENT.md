@@ -21,14 +21,14 @@ SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 # GEMINI AI CONFIGURATION
 # Get API key from: https://ai.google.dev/
 # ============================================================
-NEXT_PUBLIC_GEMINI_API_KEY=AIzaSyDLw7_V7FcjpUvPhx9pxVfkqC_ha0WjOUc
-GEMINI_API_KEY=AIzaSyDLw7_V7FcjpUvPhx9pxVfkqC_ha0WjOUc
+NEXT_PUBLIC_GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 # ============================================================
 # GOOGLE CLOUD TEXT-TO-SPEECH
 # Get API key from: https://console.cloud.google.com/apis/credentials
 # ============================================================
-GOOGLE_CLOUD_TTS_API_KEY=AIzaSyAODtyLlCBWg2FASAesMzgLuvRw4LdjUSc
+GOOGLE_CLOUD_TTS_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 # ============================================================
 # OPTIONAL: SENTRY ERROR TRACKING

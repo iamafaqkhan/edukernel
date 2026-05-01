@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ModeSidebar } from "@/components/ModeSidebar";
+import { Shell } from "@/components/Shell";
 import { AiTutor } from "@/components/AiTutor";
 
 const geistSans = Geist({
@@ -126,20 +126,7 @@ export default function RootLayout({
           color: "var(--foreground)",
         }}
       >
-        <div className="fixed inset-0 z-0">
-          {children}
-        </div>
-        <div className="fixed inset-0 z-10 pointer-events-none">
-          <aside
-            className="pointer-events-auto h-screen w-full max-w-xs border-b p-4 backdrop-blur-sm md:w-72 md:border-b-0 md:border-r"
-            style={{
-              backgroundColor: "rgba(var(--color-surface-rgb), 0.8)",
-              borderColor: "var(--color-border)",
-            }}
-          >
-            <ModeSidebar />
-          </aside>
-        </div>
+        <Shell>{children}</Shell>
         <AiTutor />
       </body>
     </html>

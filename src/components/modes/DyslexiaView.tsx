@@ -18,6 +18,13 @@ const overlayStyles: Record<OverlayTint, string> = {
 };
 
 export function DyslexiaView({ lesson }: DyslexiaViewProps) {
+  // Debug logging
+  console.log("[DyslexiaView] Rendering with lesson:", lesson ? {
+    title: lesson.lessonTitle,
+    conceptCount: lesson.keyConcepts?.length,
+    summary: lesson.summary?.substring(0, 50) + "..."
+  } : "NULL - showing empty state");
+
   const [overlayTint, setOverlayTint] = useState<OverlayTint>("cream");
   const { speak, isLoading, isPlaying, togglePlayback, stop, currentTime, duration, error } =
     useSpeech();
