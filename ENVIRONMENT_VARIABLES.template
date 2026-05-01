@@ -1,0 +1,54 @@
+# ============================================================
+# Edu-Kernel Environment Variables Template
+# Copy this file to .env.local for development
+# Add these to Vercel Dashboard for production
+# NEVER commit .env.local to git (it's in .gitignore)
+# ============================================================
+
+# ============================================================
+# SUPABASE CONFIGURATION
+# Get from: https://app.supabase.com/project/_/settings/api
+# Project Settings → API → Project URL
+# Project Settings → API → Project API keys → anon public
+# ============================================================
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIs...
+
+# Service Role Key - Server-side ONLY, NEVER expose to browser
+# Project Settings → API → Project API keys → service_role secret
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIs...
+
+# ============================================================
+# GEMINI AI CONFIGURATION
+# Get from: https://ai.google.dev/
+# Create API Key in Google AI Studio
+# ============================================================
+NEXT_PUBLIC_GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# ============================================================
+# GOOGLE CLOUD TEXT-TO-SPEECH
+# Get from: https://console.cloud.google.com/apis/credentials
+# Enable Cloud Text-to-Speech API first
+# ============================================================
+GOOGLE_CLOUD_TTS_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# ============================================================
+# OPTIONAL: ERROR TRACKING (SENTRY)
+# Get from: https://sentry.io/settings/projects/
+# ============================================================
+NEXT_PUBLIC_SENTRY_DSN=https://xxx@xxx.ingest.sentry.io/xxx
+SENTRY_AUTH_TOKEN=sntrys_xxxxxxxxxxxxxxxx
+
+# ============================================================
+# OPTIONAL: ANALYTICS (PostHog)
+# Get from: https://app.posthog.com/project/settings
+# ============================================================
+NEXT_PUBLIC_POSTHOG_KEY=phc_xxxxxxxxxxxxxxxx
+NEXT_PUBLIC_POSTHOG_HOST=https://app.posthog.com
+
+# ============================================================
+# APPLICATION SETTINGS
+# ============================================================
+NEXT_PUBLIC_APP_URL=https://edu-kernel.vercel.app
+NEXT_PUBLIC_APP_NAME=Edu-Kernel
